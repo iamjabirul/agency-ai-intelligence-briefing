@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency AI Intelligence Carousel - Microsoft Agent 365</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .instagram-frame {
+            width: 420px;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #efefef;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(165deg, #013E42 0%, #01696F 50%, #4F9EA3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-info .handle {
+            font-weight: 600;
+            font-size: 13px;
+            color: #000;
+        }
+
+        .header-info .account {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .viewport-container {
+            position: relative;
+            width: 100%;
+            height: 525px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.3s ease-out;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            width: 420px;
+            height: 525px;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 28px;
+            padding-bottom: 52px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* SLIDE BACKGROUNDS */
+        .slide-1, .slide-2, .slide-4, .slide-6 {
+            background: #F4F8F8;
+            color: #000;
+        }
+
+        .slide-3, .slide-7 {
+            background: linear-gradient(165deg, #013E42 0%, #01696F 50%, #4F9EA3 100%);
+            color: white;
+        }
+
+        .slide-5 {
+            background: #0D1F1F;
+            color: white;
+        }
+
+        /* PROGRESS BAR */
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(0,0,0,0.08);
+            padding: 0 28px 20px 28px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+        }
+
+        .slide-3 .progress-bar,
+        .slide-5 .progress-bar,
+        .slide-7 .progress-bar {
+            background: transparent;
+        }
+
+        .progress-fill {
+            height: 3px;
+            background: #01696F;
+            flex: 1;
+        }
+
+        .slide-3 .progress-fill,
+        .slide-7 .progress-fill {
+            background: white;
+        }
+
+        .slide-5 .progress-fill {
+            background: white;
+        }
+
+        .progress-counter {
+            font-size: 10px;
+            color: rgba(0,0,0,0.3);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .slide-3 .progress-counter,
+        .slide-5 .progress-counter,
+        .slide-7 .progress-counter {
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* SWIPE ARROW */
+        .swipe-arrow {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 48px;
+            background: linear-gradient(to right, transparent, rgba(0,0,0,0.06));
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            pointer-events: none;
+        }
+
+        .slide-3 .swipe-arrow,
+        .slide-5 .swipe-arrow {
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.08));
+        }
+
+        .chevron {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(0,0,0,0.25);
+            border-left: none;
+            border-top: none;
+            transform: rotate(-45deg);
+        }
+
+        .slide-3 .chevron,
+        .slide-5 .chevron {
+            border-color: rgba(255,255,255,0.35);
+        }
+
+        /* TAG LABEL */
+        .tag {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            color: #01696F;
+        }
+
+        .slide-3 .tag,
+        .slide-7 .tag {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .slide-5 .tag {
+            color: #4F9EA3;
+        }
+
+        /* CONTENT */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.5;
+            color: #4a4a4a;
+            margin-bottom: 12px;
+        }
+
+        .slide-3 p, .slide-7 p {
+            color: white;
+        }
+
+        .slide-5 p {
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* FEATURE LIST */
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #DDE8E8;
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .feature-icon {
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            font-size: 11px;
+            color: #888;
+        }
+
+        /* STAT CALLOUT */
+        .stat-box {
+            background: rgba(0,0,0,0.15);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #01696F;
+            margin-bottom: 8px;
+            font-family: Georgia, serif;
+        }
+
+        .slide-5 .stat-box {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .slide-5 .stat-number {
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .slide-5 .stat-label {
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* NUMBERED STEPS */
+        .step {
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            font-size: 26px;
+            font-weight: 300;
+            color: #01696F;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .step-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #000;
+            margin-top: 4px;
+            margin-bottom: 4px;
+        }
+
+        .step-desc {
+            font-size: 11px;
+            color: #888;
+            line-height: 1.4;
+        }
+
+        /* CTA BUTTON */
+        .cta-button {
+            background: #F4F8F8;
+            color: #013E42;
+            padding: 12px 28px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            border-radius: 28px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: #DDE8E8;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 12px 16px;
+            border-top: 1px solid #efefef;
+        }
+
+        .footer-caption {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .footer-caption strong {
+            font-weight: 600;
+        }
+
+        .footer-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .footer-icon {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        .footer-icon:hover {
+            opacity: 0.6;
+        }
+
+        /* CAROUSEL CONTROLS */
+        .carousel-controls {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            background: #fff;
+            border-top: 1px solid #efefef;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .dot.active {
+            background: #01696F;
+            width: 20px;
+            border-radius: 3px;
+        }
+
+        /* CONTENT CENTERING */
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="instagram-frame">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="avatar">AI</div>
+        <div class="header-info">
+            <div class="handle">Agency AI Intelligence</div>
+            <div class="account">@agencyaiintelligence</div>
+        </div>
+        <div class="header-icons">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+                <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+        </div>
+    </div>
+
+    <!-- CAROUSEL VIEWPORT -->
+    <div class="viewport-container">
+        <div class="carousel-track" id="carouselTrack">
+
+            <!-- SLIDE 1: HERO -->
+            <div class="slide slide-1">
+                <div class="tag">ENTERPRISE AUTOMATION</div>
+                <div class="slide-content center-content">
+                    <div>
+                        <h1>Hire an AI Employee for $15 a Month</h1>
+                        <p style="margin-top: 20px; color: #666;">Microsoft Agent 365 is live. Enterprise AI agents. Full governance. Now available to every agency on Microsoft 365.</p>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 14.28%;"></div>
+                    <span class="progress-counter">1/7</span>
+                </div>
+                <div class="swipe-arrow"><div class="chevron"></div></div>
+            </div>
+
+            <!-- SLIDE 2: PROBLEM -->
+            <div class="slide slide-2">
+                <div class="tag">THE DRAIN</div>
+                <div class="slide-content">
+                    <div>
+                        <h2>Your Team Wastes 10+ Hours a Week on Machines' Work</h2>
+                        <p style="margin-top: 20px;">Client reporting. Proposal generation. Follow-up sequences. Email management. Task tracking. Your team spends hours on repetitive multi-step workflows that don't require human judgment.</p>
+                        <p style="margin-top: 16px; color: #01696F; font-weight: 600;">You're paying $40K+/year per person to do $15/month AI work.</p>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 28.56%;"></div>
+                    <span class="progress-counter">2/7</span>
+                </div>
+                <div class="swipe-arrow"><div class="chevron"></div></div>
+            </div>
+
+            <!-- SLIDE 3: SOLUTION -->
+            <div class="slide slide-3">
+                <div class="tag">THE FIX</div>
+                <div class="slide-content">
+                    <div>
+                        <h2>Deploy Agents. Free Your Team. Watch Productivity Soar.</h2>
+                        <p style="margin-top: 20px;">Agent 365 handles multi-step workflows 24/7. Your team handles strategy and relationships. Enterprise security, audit logs, and full observability. This is real automation with guardrails.</p>
+                        <p style="margin-top: 16px; font-weight: 600;">This is how you scale without scaling headcount.</p>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 42.84%;"></div>
+                    <span class="progress-counter">3/7</span>
+                </div>
+                <div class="swipe-arrow"><div class="chevron"></div></div>
+            </div>
+
+            <!-- SLIDE 4: BREAKDOWN -->
+            <div class="slide slide-4">
+                <div class="tag">WHAT YOU GET</div>
+                <div class="slide-content">
+                    <div class="feature-item">
+                        <div class="feature-icon">🤖</div>
+                        <div class="feature-text">
+                            <div class="feature-label">Autonomous Agents</div>
+                            <div class="feature-desc">Multi-step workflows. Client reporting. Proposal generation. 24/7.</div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-text">
+                            <div class="feature-label">Enterprise Security</div>
+                            <div class="feature-desc">Full audit logs, observability, threat detection. Microsoft-backed.</div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💰</div>
+                        <div class="feature-text">
+                            <div class="feature-label">Immediate ROI</div>
+                            <div class="feature-desc">$15/user/month. Do the math vs. one admin assistant.</div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">
+                            <div class="feature-label">Integrates with 365</div>
+                            <div class="feature-desc">Outlook, Teams, SharePoint. Already in your stack.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 57.12%;"></div>
+                    <span class="progress-counter">4/7</span>
+                </div>
+                <div class="swipe-arrow"><div class="chevron"></div></div>
+            </div>
+
+            <!-- SLIDE 5: DATA -->
+            <div class="slide slide-5">
+                <div class="tag">THE MATH</div>
+                <div class="slide-content center-content">
+                    <div>
+                        <p style="margin-bottom: 12px;">One admin assistant:</p>
+                        <div class="stat-box">
+                            <div class="stat-number">$40K+</div>
+                            <div class="stat-label">Per year + benefits</div>
+                        </div>
+                        <p style="margin-top: 16px; margin-bottom: 12px;">Agent 365 per person:</p>
+                        <div class="stat-box">
+                            <div class="stat-number">$180</div>
+                            <div class="stat-label">Per year</div>
+                        </div>
+                        <p style="margin-top: 16px;">Scale this across your team. What's your payback period?</p>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 71.4%;"></div>
+                    <span class="progress-counter">5/7</span>
+                </div>
+                <div class="swipe-arrow"><div class="chevron"></div></div>
+            </div>
+
+            <!-- SLIDE 6: HOW-TO -->
+            <div class="slide slide-6">
+                <div class="tag">IMPLEMENTATION PLAN</div>
+                <div class="slide-content">
+                    <div>
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Audit Your Time Wasters</div>
+                            <div class="step-desc">What workflows take 30+ minutes per week? (Client updates, reporting, follow-ups, scheduling)</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Build Your First Agent</div>
+                            <div class="step-desc">Start with one workflow. Test. Measure output quality. Scale if it works.</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Redeploy Your Team</div>
+                            <div class="step-desc">Those 10 hours freed per person? Redirect to strategy, client relationships, revenue.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 85.68%;"></div>
+                    <span class="progress-counter">6/7</span>
+                </div>
+                <div class="swipe-arrow"><div class="chevron"></div></div>
+            </div>
+
+            <!-- SLIDE 7: CTA -->
+            <div class="slide slide-7">
+                <div class="tag">YOUR MOVE</div>
+                <div class="slide-content center-content">
+                    <div>
+                        <h2>Ready to Scale Without Hiring?</h2>
+                        <p style="margin-top: 24px; margin-bottom: 32px;">Comment <strong>"AGENT365"</strong> and I'll send you the ROI calculator + the 3 workflows I'd automate first at any agency.</p>
+                        <button class="cta-button">COMMENT "AGENT365"</button>
+                        <p style="margin-top: 24px; font-size: 12px;">Follow for AI infrastructure that actually moves revenue. Every morning briefing.</p>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%;"></div>
+                    <span class="progress-counter">7/7</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CAROUSEL CONTROLS -->
+    <div class="carousel-controls">
+        <div class="dot active" onclick="goToSlide(0)"></div>
+        <div class="dot" onclick="goToSlide(1)"></div>
+        <div class="dot" onclick="goToSlide(2)"></div>
+        <div class="dot" onclick="goToSlide(3)"></div>
+        <div class="dot" onclick="goToSlide(4)"></div>
+        <div class="dot" onclick="goToSlide(5)"></div>
+        <div class="dot" onclick="goToSlide(6)"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="footer-caption">
+            <strong>@agencyaiintelligence</strong> You can now automate that workflow for $15/month.
+        </div>
+        <div style="font-size: 11px; color: #999;">Today</div>
+        <div class="footer-icons">
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"></circle>
+                <path d="M23 19c0-2-1-4-3-5"></path>
+            </svg>
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const totalSlides = 7;
+    const track = document.getElementById('carouselTrack');
+
+    function updateCarousel() {
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        document.querySelectorAll('.dot').forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === currentSlide);
+        });
+    }
+
+    function nextSlide() {
+        if (currentSlide < totalSlides - 1) {
+            currentSlide++;
+            updateCarousel();
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateCarousel();
+        }
+    }
+
+    function goToSlide(idx) {
+        currentSlide = idx;
+        updateCarousel();
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Swipe support
+    let touchStartX = 0;
+    track.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+    });
+
+    track.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].clientX;
+        if (touchStartX - touchEndX > 50) nextSlide();
+        if (touchEndX - touchStartX > 50) prevSlide();
+    });
+</script>
+
+</body>
+</html>

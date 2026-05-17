@@ -1,0 +1,36 @@
+{
+  "name": "agency-ai-intelligence-briefing",
+  "version": "1.0.0",
+  "description": "Daily AI news briefing automation for agency owners - generates reel scripts, HTML carousels, PNG exports, and emails via Brevo",
+  "main": "daily-briefing-generator.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node daily-briefing-generator.js",
+    "test": "node daily-briefing-generator.js --now",
+    "dev": "nodemon daily-briefing-generator.js"
+  },
+  "keywords": [
+    "ai",
+    "agency",
+    "automation",
+    "briefing",
+    "brevo",
+    "email"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "archiver": "^6.0.0",
+    "axios": "^1.16.1",
+    "dotenv": "^16.3.1",
+    "node-schedule": "^2.1.1",
+    "puppeteer": "^21.6.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

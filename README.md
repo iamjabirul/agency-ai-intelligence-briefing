@@ -60,7 +60,7 @@ In your GitHub repo:
 
 | Name | Value |
 |------|-------|
-| `BREVO_API_KEY` | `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` |
+| `BREVO_API_KEY` | `(your-brevo-api-key)-XsptvYYqqjeDm3zp` |
 | `ANTHROPIC_API_KEY` | Your Anthropic key from https://console.anthropic.com/ |
 | `RECIPIENT_EMAIL` | `iamjabirul@gmail.com` |
 

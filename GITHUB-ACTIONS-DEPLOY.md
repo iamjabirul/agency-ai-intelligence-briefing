@@ -82,7 +82,7 @@ Replace `YOUR-USERNAME` with your actual GitHub username.
 
    **Secret 1:**
    - Name: `BREVO_API_KEY`
-   - Value: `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`
+   - Value: `(your-brevo-api-key)-XsptvYYqqjeDm3zp`
 
    **Secret 2:**
    - Name: `ANTHROPIC_API_KEY`

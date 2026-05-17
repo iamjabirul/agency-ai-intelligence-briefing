@@ -46,7 +46,7 @@ cp .env.example .env
 
 Edit `.env` and fill in:
 ```
-BREVO_API_KEY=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
+BREVO_API_KEY=(your-brevo-api-key)-XsptvYYqqjeDm3zp
 ANTHROPIC_API_KEY=sk-ant-your-key-here
 RECIPIENT_EMAIL=iamjabirul@gmail.com
 SCHEDULE_TIME=0 12 * * *
